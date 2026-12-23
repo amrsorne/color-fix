@@ -119,7 +119,12 @@ Follows [Agent Skills discovery](https://agentskills.io/specification) (`skills/
 | GitLab (primary) | https://gitlab.com/ameersorne/ideas/skills/color-audit |
 | GitHub | https://github.com/amrsorne/color-audit |
 
-GitLab push-mirrors to GitHub; install from either host.
+**GitLab → GitHub (choose one):**
+
+1. **Push mirror (recommended)** — GitLab project → **Settings → Repository → Mirroring repositories** → direction **Push** → URL `https://github.com/amrsorne/color-audit.git` → authenticate with a GitHub PAT (`repo` scope or fine-grained **Contents: Read and write** on this repo).
+2. **CI mirror** — if you use [`.gitlab-ci.yml`](.gitlab-ci.yml), add a masked CI/CD variable `GITHUB_MIRROR_TOKEN` (same PAT). The job pushes `main` to GitHub after each GitLab commit.
+
+Install from either host; releases are published on GitHub (`v1.0.0`+).
 
 ## npm package?
 
