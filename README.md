@@ -1,6 +1,9 @@
 # color-audit
 
-[Agent Skill](https://agentskills.io/specification) for auditing and fixing **color readability and consistency** in front-end codebases: theme tokens, light/dark mode, accents, hover/focus states, and hardcoded color overrides.
+Repository for the **`color-fix`** [Agent Skill](https://agentskills.io/specification): audit and fix **color readability and consistency** in front-end codebases (theme tokens, light/dark mode, accents, hover/focus states, hardcoded overrides).
+
+> **Invoke:** `/color-fix` to fix, `/color-fix audit` for report-only (no edits).  
+> The Git repo is named `color-audit`; the installable skill name is **`color-fix`**.
 
 WCAG targets used by the skill:
 
@@ -17,25 +20,23 @@ Requires [Node.js](https://nodejs.org/) **22.20+** for [Vercel Skills CLI](https
 
 ```bash
 # Interactive (pick agents and scope)
-npx skills add ameersorne/ideas/skills/color-audit
+npx skills add amrsorne/color-audit
 
-# Global user install, Cursor only, this skill
-npx skills add ameersorne/ideas/skills/color-audit -g -a cursor -s color-audit -y
+# Global user install, Cursor only, skill color-fix
+npx skills add amrsorne/color-audit -g -a cursor -s color-fix -y
 
-# From GitHub mirror
-npx skills add amrsorne/color-audit -g -a cursor -s color-audit -y
+# From GitLab
+npx skills add ameersorne/ideas/skills/color-audit -g -a cursor -s color-fix -y
 
 # Pin a release
-npx skills add amrsorne/color-audit@v1.0.0 -s color-audit -y
+npx skills add amrsorne/color-audit@v1.0.2 -s color-fix -y
 ```
-
-GitLab URL form also works:
 
 ```bash
 npx skills add https://gitlab.com/ameersorne/ideas/skills/color-audit
 ```
 
-List skills in the repo without installing:
+List skills in the repo (expects `color-fix`):
 
 ```bash
 npx skills add amrsorne/color-audit --list
@@ -43,34 +44,23 @@ npx skills add amrsorne/color-audit --list
 
 ### GitHub CLI
 
-Upgrade to **gh 2.90+**, then publish or install:
-
 ```bash
-gh skill install amrsorne/color-audit color-audit --agent cursor --scope user
-gh skill preview amrsorne/color-audit color-audit
+gh skill install amrsorne/color-audit color-fix --agent cursor --scope user
+gh skill preview amrsorne/color-audit color-fix
 ```
 
-Maintainers: from a clone of this repo, after validation:
+Maintainers: from a clone, after upgrading to **gh 2.90+**:
 
 ```bash
 gh skill publish --dry-run
-gh skill publish --tag v1.0.0
+gh skill publish --tag v1.0.2
 ```
-
-`gh skill publish` adds the `agent-skills` topic and creates a GitHub release. See [gh skill publish](https://cli.github.com/manual/gh_skill_publish).
 
 ## Use in the agent
 
-After install, invoke the skill in chat:
-
 ```text
-/color-audit
-```
-
-Audit only (no file edits):
-
-```text
-/color-audit audit
+/color-fix
+/color-fix audit
 ```
 
 Typical triggers: hard-to-read text, weak hover states, accent colors that fail on dark mode, or “check contrast / theming.”
@@ -78,39 +68,35 @@ Typical triggers: hard-to-read text, weak hover states, accent colors that fail 
 ## What it does
 
 1. **Discover** stack, theme entrypoints, accents, and real surface colors.
-2. **Tokens** — ensure each accent has `accent`, `on-accent`, and per-mode `accent-text` (brand accent is not changed without asking).
-3. **Search** the repo for hardcoded colors and overrides (Tailwind, CSS variables, inline styles, SVG/chart colors).
-4. **Apply rules** for text on surfaces vs on accent fills, focus rings, and muted copy.
-5. **Interactive states** — hover, focus, active, selected, disabled across modes.
-6. **Verify** with a contrast script and optional lint guard for new hardcoded colors.
-7. **Report** failing pairs, files changed, exceptions, and ambiguous spots.
+2. **Tokens** — `accent`, `on-accent`, per-mode `accent-text` (brand accent unchanged without asking).
+3. **Search** for hardcoded colors and overrides.
+4. **Apply rules** for surfaces, accent fills, focus rings, muted copy.
+5. **Interactive states** across modes.
+6. **Verify** with contrast script + optional lint guard.
+7. **Report** failing pairs, changes, exceptions, unclear cases.
 
-Skill definition: [`skills/color-audit/SKILL.md`](skills/color-audit/SKILL.md).
+Skill definition: [`skills/color-fix/SKILL.md`](skills/color-fix/SKILL.md).
 
 ### Contrast helper (optional)
 
-Bundled Python utility for local checks:
-
 ```bash
-python skills/color-audit/scripts/wcag-contrast.py ratio "#6366f1" "#ffffff"
-python skills/color-audit/scripts/wcag-contrast.py on-accent "#6366f1"
-python skills/color-audit/scripts/wcag-contrast.py audit pairs.json
+python skills/color-fix/scripts/wcag-contrast.py ratio "#6366f1" "#ffffff"
+python skills/color-fix/scripts/wcag-contrast.py on-accent "#6366f1"
+python skills/color-fix/scripts/wcag-contrast.py audit pairs.json
 ```
 
 ## Repository layout
 
 ```text
-color-audit/
+color-audit/                 # git repo name
 ├── README.md
 ├── LICENSE
 └── skills/
-    └── color-audit/
+    └── color-fix/           # skill name → /color-fix
         ├── SKILL.md
         └── scripts/
             └── wcag-contrast.py
 ```
-
-Follows [Agent Skills discovery](https://agentskills.io/specification) (`skills/<name>/SKILL.md`).
 
 ## Mirrors
 
@@ -119,18 +105,11 @@ Follows [Agent Skills discovery](https://agentskills.io/specification) (`skills/
 | GitLab (primary) | https://gitlab.com/ameersorne/ideas/skills/color-audit |
 | GitHub | https://github.com/amrsorne/color-audit |
 
-**GitLab → GitHub (choose one):**
-
-1. **Push mirror (recommended)** — GitLab project → **Settings → Repository → Mirroring repositories** → direction **Push** → URL `https://github.com/amrsorne/color-audit.git` → authenticate with a GitHub PAT (`repo` scope or fine-grained **Contents: Read and write** on this repo).
-2. **CI mirror** — if you use [`.gitlab-ci.yml`](.gitlab-ci.yml), add a masked CI/CD variable `GITHUB_MIRROR_TOKEN` (same PAT). The job pushes `main` to GitHub after each GitLab commit.
-
-Install from either host; releases are published on GitHub (`v1.0.0`+).
+**GitLab → GitHub:** push mirror in **Settings → Repository → Mirroring** (Push to `https://github.com/amrsorne/color-audit.git` + GitHub PAT), or set masked CI variable `GITHUB_MIRROR_TOKEN` for [`.gitlab-ci.yml`](.gitlab-ci.yml).
 
 ## npm package?
 
-The public install path is **`npx skills add <git repo>`** (package name [`skills`](https://www.npmjs.com/package/skills) on npm). You do **not** need to publish this repo as its own npm package for standard agent installs.
-
-Publishing a dedicated `@scope/color-audit` npm package is possible (thin wrapper that copies `skills/` into the user’s agent directory), but it is **not** what `npx skills` uses by default and adds maintenance overhead. Prefer **Git tags + `gh skill publish`** for versioning.
+Use **`npx skills add <git repo>`** (npm package [`skills`](https://www.npmjs.com/package/skills)). A separate npm package for this skill is optional and not required for installs.
 
 ## License
 
