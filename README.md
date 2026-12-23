@@ -1,9 +1,8 @@
-# color-audit
+# color-fix
 
-Repository for the **`color-fix`** [Agent Skill](https://agentskills.io/specification): audit and fix **color readability and consistency** in front-end codebases (theme tokens, light/dark mode, accents, hover/focus states, hardcoded overrides).
+[Agent Skill](https://agentskills.io/specification) to audit and fix **color readability and consistency** in front-end codebases: theme tokens, light/dark mode, accents, hover/focus states, and hardcoded overrides.
 
-> **Invoke:** `/color-fix` to fix, `/color-fix audit` for report-only (no edits).  
-> The Git repo is named `color-audit`; the installable skill name is **`color-fix`**.
+**Invoke:** `/color-fix` to fix, `/color-fix audit` for report-only (no edits).
 
 WCAG targets used by the skill:
 
@@ -20,36 +19,37 @@ Requires [Node.js](https://nodejs.org/) **22.20+** for [Vercel Skills CLI](https
 
 ```bash
 # Interactive (pick agents and scope)
-npx skills add amrsorne/color-audit
+npx skills add amrsorne/color-fix
 
-# Global user install, Cursor only, skill color-fix
-npx skills add amrsorne/color-audit -g -a cursor -s color-fix -y
+# Global user install, Cursor only
+npx skills add amrsorne/color-fix -g -a cursor -s color-fix -y
 
-# From GitLab
+# GitLab (primary remote)
 npx skills add ameersorne/ideas/skills/color-audit -g -a cursor -s color-fix -y
 
-# Pin a release
-npx skills add amrsorne/color-audit@v1.0.2 -s color-fix -y
+# Pin a release (tags on GitHub)
+npx skills add amrsorne/color-fix@v1.0.2 -s color-fix -y
 ```
 
 ```bash
 npx skills add https://gitlab.com/ameersorne/ideas/skills/color-audit
+npx skills add https://github.com/amrsorne/color-fix
 ```
 
-List skills in the repo (expects `color-fix`):
+List skills in the repo:
 
 ```bash
-npx skills add amrsorne/color-audit --list
+npx skills add amrsorne/color-fix --list
 ```
 
 ### GitHub CLI
 
 ```bash
-gh skill install amrsorne/color-audit color-fix --agent cursor --scope user
-gh skill preview amrsorne/color-audit color-fix
+gh skill install amrsorne/color-fix color-fix --agent cursor --scope user
+gh skill preview amrsorne/color-fix color-fix
 ```
 
-Maintainers: from a clone, after upgrading to **gh 2.90+**:
+Maintainers: clone GitLab primary, or GitHub mirror; **gh 2.90+**:
 
 ```bash
 gh skill publish --dry-run
@@ -62,8 +62,6 @@ gh skill publish --tag v1.0.2
 /color-fix
 /color-fix audit
 ```
-
-Typical triggers: hard-to-read text, weak hover states, accent colors that fail on dark mode, or “check contrast / theming.”
 
 ## What it does
 
@@ -88,11 +86,11 @@ python skills/color-fix/scripts/wcag-contrast.py audit pairs.json
 ## Repository layout
 
 ```text
-color-audit/                 # git repo name
+color-fix/
 ├── README.md
 ├── LICENSE
 └── skills/
-    └── color-fix/           # skill name → /color-fix
+    └── color-fix/
         ├── SKILL.md
         └── scripts/
             └── wcag-contrast.py
@@ -103,13 +101,15 @@ color-audit/                 # git repo name
 | Host | Repository |
 |------|------------|
 | GitLab (primary) | https://gitlab.com/ameersorne/ideas/skills/color-audit |
-| GitHub | https://github.com/amrsorne/color-audit |
+| GitHub (mirror) | https://github.com/amrsorne/color-fix |
 
-**GitLab → GitHub:** push mirror in **Settings → Repository → Mirroring** (Push to `https://github.com/amrsorne/color-audit.git` + GitHub PAT), or set masked CI variable `GITHUB_MIRROR_TOKEN` for [`.gitlab-ci.yml`](.gitlab-ci.yml).
+GitLab **push mirror** target: `https://github.com/amrsorne/color-fix.git`.
+
+> If you change the GitLab project path slug to `color-fix`, update the GitLab URL above and `npx skills add ameersorne/ideas/skills/color-fix` in this file.
 
 ## npm package?
 
-Use **`npx skills add <git repo>`** (npm package [`skills`](https://www.npmjs.com/package/skills)). A separate npm package for this skill is optional and not required for installs.
+Use **`npx skills add <git repo>`** ([`skills`](https://www.npmjs.com/package/skills) on npm). A separate package for this repo is optional.
 
 ## License
 
