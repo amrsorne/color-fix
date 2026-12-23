@@ -1,19 +1,19 @@
 ---
-name: color-audit
+name: color-fix
 description: >-
   Audit and fix color readability and consistency in any front-end project
   (accents, themes, light/dark mode, hover states, hardcoded overrides). Use when
-  the user runs /color-audit, reports hard-to-read text, or asks to check contrast
+  the user runs /color-fix, reports hard-to-read text, or asks to check contrast
   or theming.
 license: MIT
 compatibility: Requires Python 3 for scripts/wcag-contrast.py (optional during audits).
 metadata:
   author: ameersorne
-  version: "1.0.0"
+  version: "1.0.2"
 argument-hint: "[audit]"
 ---
 
-# Color audit
+# Color fix
 
 Make text and UI readable across every theme in this project. Targets (WCAG): normal text >= 4.5:1; large text, icons, focus rings and meaningful borders >= 3:1. If the user passes `audit`, report only and change nothing.
 
@@ -77,7 +77,7 @@ A table of failing pairs (before and after ratio), files changed, exceptions, an
 ### Report template
 
 ```markdown
-# Color audit report
+# Color fix report
 
 Mode: fix | audit
 
